@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PC 硬件配置报告 — FLYNNXUE-PC0</title>
+<style>
+    :root {
+        --bg: #f0f2f5;
+        --card-bg: #ffffff;
+        --primary: #1677ff;
+        --text: #1f1f1f;
+        --text-secondary: #666;
+        --border: #e8e8e8;
+        --tag-bg: #e6f4ff;
+        --tag-color: #1677ff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        min-height: 100vh;
+    }
+
+    .header {
+        background: linear-gradient(135deg, #1677ff 0%, #0958d9 100%);
+        color: #fff;
+        padding: 40px 32px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    .header::after {
+        content: '';
+        position: absolute;
+        top: -50%; left: -50%;
+        width: 200%; height: 200%;
+        background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.08) 0%, transparent 60%);
+    }
+    .header h1 {
+        font-size: 28px; font-weight: 600;
+        position: relative; z-index: 1;
+    }
+    .header .subtitle {
+        font-size: 14px; opacity: .85; margin-top: 8px;
+        position: relative; z-index: 1;
+    }
+    .header .pc-name {
+        font-size: 16px; font-weight: 500; opacity: .9; margin-top: 4px;
+        position: relative; z-index: 1;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px 20px 60px;
+    }
+
+    .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 16px;
+        margin-bottom: 32px;
+    }
+    .summary-card {
+        background: var(--card-bg);
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        transition: transform .2s, box-shadow .2s;
+        border: 1px solid var(--border);
+    }
+    .summary-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+    .card-icon { font-size: 32px; margin-bottom: 8px; color: var(--primary); }
+    .card-title {
+        font-size: 13px; color: var(--text-secondary); font-weight: 500;
+        margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;
+    }
+    .card-line {
+        font-size: 13px; color: var(--text); margin-top: 2px;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+
+    .section {
+        background: var(--card-bg);
+        border-radius: 12px;
+        margin-bottom: 20px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        border: 1px solid var(--border);
+        overflow: hidden;
+    }
+    .section-header {
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--border);
+        display: flex; align-items: center; gap: 10px;
+    }
+    .section-header .section-icon { font-size: 20px; }
+    .section-header h2 { font-size: 17px; font-weight: 600; }
+    .section-header .badge {
+        background: var(--tag-bg); color: var(--tag-color);
+        font-size: 12px; padding: 2px 10px; border-radius: 10px;
+    }
+    .section-body { padding: 20px 24px; }
+
+    .table-wrap { overflow-x: auto; }
+    .hw-table {
+        width: 100%; border-collapse: collapse; font-size: 13px;
+    }
+    .hw-table thead th {
+        background: #fafafa; padding: 10px 14px; text-align: left;
+        font-weight: 600; color: var(--text-secondary);
+        border-bottom: 2px solid var(--border); white-space: nowrap; font-size: 12px;
+    }
+    .hw-table tbody td {
+        padding: 10px 14px; border-bottom: 1px solid #f0f0f0;
+        vertical-align: top; max-width: 350px;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .hw-table tbody tr:hover { background: #fafafa; }
+    .hw-table tbody tr:last-child td { border-bottom: none; }
+
+    .kv-table .kv-label {
+        font-weight: 600; color: var(--text-secondary);
+        width: 180px; background: #fafafa;
+    }
+    .kv-table .kv-value { color: var(--text); }
+
+    .footer {
+        text-align: center; padding: 24px;
+        color: #999; font-size: 12px;
+    }
+
+    @media print {
+        body { background: #fff; }
+        .section { break-inside: avoid; }
+    }
+    @media (max-width: 768px) {
+        .summary-grid { grid-template-columns: repeat(2, 1fr); }
+        .section-body { padding: 12px; }
+        .hw-table thead th, .hw-table tbody td { padding: 8px 10px; font-size: 12px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>&#128187; PC 硬件配置报告</h1>
+    <div class="subtitle">采集时间: 2026-06-12 15:51:26 &nbsp;|&nbsp; DIY 装机参考</div>
+    <div class="pc-name">FLYNNXUE-PC0 &mdash; Microsoft Windows 11 רҵ��</div>
+</div>
+
+<div class="container">
+
+    
+<div class="summary-card">
+    <div class="card-icon">&#9881;</div>
+    <div class="card-title">CPU 处理器</div>
+    <div class="card-line">AMD Ryzen 9 9950X 16-Core Processor</div><div class="card-line">16 核 32 线程</div><div class="card-line">4300 MHz</div>
+</div>
+<div class="summary-card">
+    <div class="card-icon">&#9733;</div>
+    <div class="card-title">主板</div>
+    <div class="card-line">Micro-Star International Co., Ltd.</div><div class="card-line">X670E GAMING PLUS WIFI (MS-7E16)</div><div class="card-line">BIOS: 1.A0</div>
+</div>
+<div class="summary-card">
+    <div class="card-icon">&#9776;</div>
+    <div class="card-title">内存</div>
+    <div class="card-line">128 GB</div><div class="card-line">4 条已安装</div><div class="card-line">DDR5 3600 MHz</div>
+</div>
+<div class="summary-card">
+    <div class="card-icon">&#9650;</div>
+    <div class="card-title">显卡</div>
+    <div class="card-line">MuMu Virtual Display Adapter</div><div class="card-line">N/A (�����Ǽ����Կ�)</div><div class="card-line">共 3 个显卡</div>
+</div>
+<div class="summary-card">
+    <div class="card-icon">&#9729;</div>
+    <div class="card-title">存储</div>
+    <div class="card-line">共 6 块硬盘</div><div class="card-line">17877 GB 总容量</div>
+</div>
+<div class="summary-card">
+    <div class="card-icon">&#9000;</div>
+    <div class="card-title">系统</div>
+    <div class="card-line">Microsoft Windows 11 רҵ��</div><div class="card-line">64 λ</div><div class="card-line">FLYNNXUE-PC0</div>
+</div>
+
+    <!-- System -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-icon">&#9000;</span>
+            <h2>系统概况</h2>
+        </div>
+        <div class="section-body"><div class="table-wrap"><table class="hw-table kv-table"><tbody><tr><td class="kv-label">操作系统</td><td class="kv-value">Microsoft Windows 11 רҵ��</td></tr><tr><td class="kv-label">制造商</td><td class="kv-value">Micro-Star International Co., Ltd.</td></tr><tr><td class="kv-label">计算机名</td><td class="kv-value">FLYNNXUE-PC0</td></tr><tr><td class="kv-label">系统版本</td><td class="kv-value">10.0.26100</td></tr><tr><td class="kv-label">总内存</td><td class="kv-value">125.6</td></tr><tr><td class="kv-label">型号</td><td class="kv-value">MS-7E16</td></tr><tr><td class="kv-label">安装日期</td><td class="kv-value">2025-05-24</td></tr><tr><td class="kv-label">系统架构</td><td class="kv-value">64 λ</td></tr><tr><td class="kv-label">系统类型</td><td class="kv-value">x64-based PC</td></tr></tbody></table></div></div>
+    </div>
+
+    <!-- CPU -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-icon">&#9881;</span>
+            <h2>CPU 处理器</h2>
+            <span class="badge">1 颗</span>
+        </div>
+        <div class="section-body"><div class="table-wrap"><table class="hw-table"><thead><tr><th>CPU 名称</th><th>制造商</th><th>最大频率</th><th>核心数</th><th>逻辑处理器</th><th>插槽</th><th>L2 缓存</th><th>L3 缓存</th><th>虚拟化</th></tr></thead><tbody><tr><td>AMD Ryzen 9 9950X 16-Core Processor</td><td>AuthenticAMD</td><td>4300 MHz</td><td>16</td><td>32</td><td>AM5</td><td>16 KB</td><td>64 KB</td><td>Yes</td></tr></tbody></table></div></div>
+    </div>
+
+    <!-- Motherboard -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-icon">&#9733;</span>
+            <h2>主板</h2>
+        </div>
+        <div class="section-body"><div class="table-wrap"><table class="hw-table"><thead><tr><th>制造商</th><th>型号</th><th>版本</th><th>序列号</th><th>BIOS 厂商</th><th>BIOS 版本</th><th>BIOS 发布日期</th></tr></thead><tbody><tr><td>Micro-Star International Co., Ltd.</td><td>X670E GAMING PLUS WIFI (MS-7E16)</td><td>1.0</td><td>07E1610_P31E961039</td><td>American Megatrends International, LLC.</td><td>1.A0</td><td>2025-03-17</td></tr></tbody></table></div></div>
+    </div>
+
+    <!-- RAM -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-icon">&#9776;</span>
+            <h2>内存</h2>
+            <span class="badge">4 条 / 128 GB</span>
+        </div>
+        <div class="section-body">
+            <div style="margin-bottom:20px;"><div class="table-wrap"><table class="hw-table kv-table"><tbody><tr><td class="kv-label">插槽使用</td><td class="kv-value">4 条</td></tr><tr><td class="kv-label">总容量</td><td class="kv-value">128 GB</td></tr></tbody></table></div></div>
+            <div class="table-wrap"><table class="hw-table"><thead><tr><th>插槽</th><th>容量</th><th>频率</th><th>类型</th><th>制造商</th><th>型号</th><th>序列号</th><th>规格</th><th>数据位宽</th><th>配置频率</th></tr></thead><tbody><tr><td>DIMMA1</td><td>32 GB</td><td>3600 MHz</td><td>DDR5</td><td>Kingston</td><td>KF564C32-32                   </td><td>80157321</td><td>DIMM</td><td>64 bit</td><td>3600 MHz</td></tr><tr><td>DIMMA2</td><td>32 GB</td><td>3600 MHz</td><td>DDR5</td><td>Kingston</td><td>KF564C32-32                   </td><td>8114C694</td><td>DIMM</td><td>64 bit</td><td>3600 MHz</td></tr><tr><td>DIMMB1</td><td>32 GB</td><td>3600 MHz</td><td>DDR5</td><td>Kingston</td><td>KF564C32-32                   </td><td>841572F3</td><td>DIMM</td><td>64 bit</td><td>3600 MHz</td></tr><tr><td>DIMMB2</td><td>32 GB</td><td>3600 MHz</td><td>DDR5</td><td>Kingston</td><td>KF564C32-32                   </td><td>9514C755</td><td>DIMM</td><td>64 bit</td><td>3600 MHz</td></tr></tbody></table></div>
+        </div>
+    </div>
+
+    <!-- GPU -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-icon">&#9650;</span>
+            <h2>显卡 / GPU</h2>
+            <span class="badge">3 个</span>
+        </div>
+        <div class="section-body"><div class="table-wrap"><table class="hw-table"><thead><tr><th>CPU 名称</th><th>驱动版本</th><th>驱动日期</th><th>显存</th><th>图形处理器</th><th>当前分辨率</th><th>当前刷新率</th><th>适配器</th></tr></thead><tbody><tr><td>MuMu Virtual Display Adapter</td><td>20.36.41.498</td><td>2026-03-12</td><td>N/A (�����Ǽ����Կ�)</td><td>N/A</td><td>N/A</td><td>N/A</td><td>MuMu</td></tr><tr><td>NVIDIA GeForce RTX 3080</td><td>32.0.15.9579</td><td>2026-03-04</td><td>4 GB</td><td>NVIDIA GeForce RTX 3080</td><td>3840��2160</td><td>59 Hz</td><td>NVIDIA</td></tr><tr><td>AMD Radeon(TM) Graphics</td><td>32.0.13031.3015</td><td>2025-02-25</td><td>2 GB</td><td>AMD Radeon Graphics Processor (0x13C0)</td><td>N/A</td><td>N/A</td><td>Advanced Micro Devices, Inc.</td></tr></tbody></table></div></div>
+    </div>
+
+    <!-- Disks -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-icon">&#9729;</span>
+            <h2>硬盘 / 存储</h2>
+            <span class="badge">6 块</span>
+        </div>
+        <div class="section-body"><div class="table-wrap"><table class="hw-table"><thead><tr><th>型号</th><th>序列号</th><th>容量</th><th>接口</th><th>固件</th><th>分区</th><th>Index</th><th>介质类型</th><th>总线类型</th></tr></thead><tbody><tr><td>SanDisk SSD PLUS 1000GB</td><td>193769803382</td><td>931.51 GB</td><td>IDE</td><td>UH5100RL</td><td>F: (931.5GB, ����307.2GB)</td><td>1</td><td>SSD</td><td>SATA</td></tr><tr><td>WD_BLACK SN7100 2TB</td><td>E823_8FA6_BF53_0001_001B_448B_4DAE_B53D.</td><td>1863.01 GB</td><td>SCSI</td><td>7615M0WD</td><td>C: (1862.7GB, ����367.6GB)</td><td>2</td><td>SSD</td><td>NVMe</td></tr><tr><td>ST4000DM004-2U9104</td><td>            WW653KAX</td><td>3726.02 GB</td><td>IDE</td><td>0001</td><td>E: (3726GB, ����974.3GB)</td><td>N/A</td><td>N/A</td><td>N/A</td></tr><tr><td>Samsung SSD 990 EVO Plus 4TB</td><td>0025_3854_51A0_B94B.</td><td>3726.02 GB</td><td>SCSI</td><td>2B2QKXG7</td><td>D: (3726GB, ����1738.5GB)</td><td>4</td><td>SSD</td><td>NVMe</td></tr><tr><td>Lexar SSD ARES 4TB</td><td>0000_0008_2503_3372_CAF2_5B03_6E00_033D.</td><td>3815.44 GB</td><td>SCSI</td><td>V4.0.4</td><td>G: (3815.4GB, ����688.6GB)</td><td>3</td><td>SSD</td><td>NVMe</td></tr><tr><td>HP SSD FX900 Pro 4TB</td><td>0000_0000_0000_0000_A843_9741_9020_0140.</td><td>3815.44 GB</td><td>SCSI</td><td>3.A.J.CR</td><td>H: (3815.4GB, ����1220.6GB)</td><td>5</td><td>SSD</td><td>NVMe</td></tr></tbody></table></div></div>
+    </div>
+
+    <!-- Network -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-icon">&#9737;</span>
+            <h2>网络适配器</h2>
+            <span class="badge">3 个</span>
+        </div>
+        <div class="section-body"><div class="table-wrap"><table class="hw-table"><thead><tr><th>CPU 名称</th><th>制造商</th><th>MAC 地址</th><th>适配器类型</th><th>频率</th></tr></thead><tbody><tr><td>RZ616 Wi-Fi 6E 160MHz</td><td>MediaTek, Inc.</td><td>4C:23:38:C3:5B:99</td><td>��̫�� 802.3</td><td>9223372036.85 Gbps</td></tr><tr><td>Realtek Gaming 2.5GbE Family Controller</td><td>Realtek</td><td>34:5A:60:7F:2B:37</td><td>��̫�� 802.3</td><td>1 Gbps</td></tr><tr><td>NGNClient Adapter</td><td>NGNClient Provider</td><td>N/A</td><td>N/A</td><td>N/A</td></tr></tbody></table></div></div>
+    </div>
+
+</div>
+
+<div class="footer">
+    <p>PC Hardware Report &copy; 2026 &mdash; 由 WorkBuddy 生成 &mdash; 仅供 DIY 装机参考</p>
+</div>
+
+</body>
+</html>
